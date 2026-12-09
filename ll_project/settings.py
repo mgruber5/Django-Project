@@ -23,10 +23,11 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = os.environ.get(
+raw_allowed_hosts = os.environ.get(
     'DJANGO_ALLOWED_HOSTS',
     '127.0.0.1,localhost,.pythonanywhere.com'
-).split(',')
+)
+ALLOWED_HOSTS = [host.strip() for host in raw_allowed_hosts.split(',') if host.strip()]
 
 
 # Application definition
